@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "orca-gpu-orchestrator"
+version = "0.1.0"
+description = "Orca IDE e OpenCode com runtimes autenticados do Google Colab"
+readme = "README.md"
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+colab = ["google-auth>=2.36,<3", "requests>=2.32,<3", "websocket-client>=1.8,<2"]
+
+[project.scripts]
+orca-gpu = "orca_gpu.cli:main"
+debrew = "orca_gpu.cli:main"
+
+[tool.setuptools]
+packages = ["orca_gpu"]
