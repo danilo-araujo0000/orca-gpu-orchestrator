@@ -347,8 +347,8 @@ class GatewayTests(unittest.TestCase):
                 request(port, "/v1/models", token="wrong")
             self.assertEqual(error.exception.code, 401)
             self.assertEqual(json.loads(request(port, "/v1/models"))["data"][0]["id"], MODEL)
-            request(port, "/control/stop", {})
-            self.assertTrue(self.controller.stop.is_set())
+            self.assertEqual(json.loads(request(port, "/control/stop", {})), {"status": "encerrando"})
+            self.assertTrue(self.controller.stop.wait(timeout=2))
 
     def test_concurrent_request_is_rejected_and_sse_decodes(self):
         entered, release = Event(), Event()
