@@ -27,6 +27,8 @@ debrew launch
 
 A fase `ready` indica que o gateway e o modelo estão disponíveis. Para escolher outro diretório, use `debrew launch --worktree "/caminho/do/projeto"`. Para testar sem abrir a interface do OpenCode nem chamar o Colab, use `debrew launch --dry-run`. Para identificar manualmente o executável, informe `--opencode` ou defina `ORCA_GPU_OPENCODE`.
 
+O dry-run confirma que o diretório escolhido existe e mostra qual executável seria usado. Ele **não** verifica se o OpenCode está instalado nem se o gateway está pronto. No mesmo terminal do Orca, rode `opencode --version` (ou execute o caminho informado em `--opencode`) para checar o binário, e `debrew status` para confirmar a fase `ready` antes de abrir o OpenCode.
+
 Outros terminais do mesmo host podem reaproveitar a sessão com `launch`. A CLI mantém um supervisor por diretório de estado e o gateway processa uma inferência de cada vez. Para conferir uma chamada de ferramenta, crie um arquivo de exemplo sem dados confidenciais e peça ao OpenCode para ler e repetir seu conteúdo. [Arquitetura do gateway](arquitetura.md) · [Validação ao vivo](validacao.md)
 
 ## O que segue para o modelo
