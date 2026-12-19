@@ -28,6 +28,12 @@ Confira o caminho passado a `--drive-cache`, o espaço disponível e se a sincro
 
 Primeiro rode `debrew status`. Aguarde `ready` e confira o executável com `opencode --version`. Se o executável estiver em outro caminho, passe `--opencode`. Para validar só a configuração, use `debrew launch --dry-run`. HTTP 429 no gateway local indica que outra inferência está em andamento. HTTP 502 indica falha ao encaminhar ou executar o pedido. Consulte o log e teste com um prompt curto no mesmo runtime. [Guia do OpenCode](orca-opencode.md)
 
+## O OpenCode parece parado enquanto espera a resposta
+
+O texto não aparece palavra por palavra. O gateway só envia a resposta ao OpenCode depois que o modelo termina de gerar. Por isso, uma solicitação longa pode ficar um tempo sem mostrar texto mesmo com a sessão funcionando.
+
+Para diferenciar essa espera de uma falha, aguarde a solicitação atual terminar e, se `debrew status` indicar `ready`, rode `debrew launch --prompt "Responda apenas com COLAB_OK"` na mesma sessão. O teste usa o runtime já ativo. Evite enviar outra solicitação enquanto a primeira roda: o gateway atende uma por vez e responde com HTTP 429 às demais.
+
 ## A sessão não encerrou ou o status é `cleanup-needed`
 
 1. Restabeleça a autenticação e rode `debrew stop`. A CLI preserva o registro do runtime enquanto o encerramento não puder ser confirmado.
